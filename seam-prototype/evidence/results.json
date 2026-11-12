@@ -1,0 +1,284 @@
+{
+  "ranAt": "2026-11-12T12:45:00.260Z",
+  "base": "http://127.0.0.1:4391/",
+  "mode": "all",
+  "passed": 55,
+  "failed": 0,
+  "results": [
+    {
+      "name": "light: WebGL seam available",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "light: entry used the page snapshot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "light: no console errors through a full round trip",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dark: WebGL seam available",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dark: entry used the page snapshot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dark: no console errors through a full round trip",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "entry: toggle reads on immediately",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "entry: lands in the future within 3.5 s",
+      "pass": true,
+      "detail": "2639 ms"
+    },
+    {
+      "name": "entry: future page is scrolled to the same place",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "entry: original page is inert and hidden while covered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "entry: simulation label and projected date are visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "entry: projected date is two calendar years ahead",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rest: lips parked at the edges, snapshot released",
+      "pass": true,
+      "detail": "{\"line0\":0,\"line1\":1,\"pinch\":0,\"streak\":0,\"gap\":1,\"pulse\":0,\"shade\":0,\"snap\":0,\"flash\":0,\"energy\":0,\"lean\":0,\"dim\":1}"
+    },
+    {
+      "name": "future: example run completes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "future: selecting a step shows where it lives",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "future: file list can show captured history",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "future: evidence and scenario sit behind one control",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "future: scenario changes the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escape: closes the sheet first and stays in the future",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escape: starts the return from the future",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "return: date still reads the future year as the seam starts to close",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "return: original page is usable within 1.5 s",
+      "pass": true,
+      "detail": "958 ms"
+    },
+    {
+      "name": "return: typed text preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "return: scroll position preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "return: focus restored to the field",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "return: original page interactive again",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "return: seam and plate are gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "replay: second round trip via the toggle works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "checks: no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escape: cancels before the seam opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escape: mid-opening turns the crossing around",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escape: mid-opening ends back in the present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escape: pressed again during the return finishes it at once",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wait: status names the current stage and elapsed seconds",
+      "pass": true,
+      "detail": "Drafting the 2028 page with your local model · 3s"
+    },
+    {
+      "name": "wait: date holds at the target year while preparing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wait: opens once the projection is ready",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wait: \"Stay in the present\" cancels cleanly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion off: arrives without a crossing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion off: no animation is running",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion off: edge lines are static and dimmed",
+      "pass": true,
+      "detail": "{\"line0\":0,\"line1\":1,\"pinch\":0,\"streak\":0,\"gap\":1,\"pulse\":0,\"shade\":0,\"snap\":0,\"flash\":0,\"energy\":0,\"lean\":0,\"dim\":0.6}"
+    },
+    {
+      "name": "motion off: Escape returns at once",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion: turning it on in the future starts the living light",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion off mid-crossing: skips straight to the future page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion: media query is active",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion: arrives without a crossing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion: motion control reads off",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion: Escape returns at once",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion: no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut: Alt+Shift+F starts the crossing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "shortcut: Alt+Shift+F returns",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no snapshot: future page is revealed through a clip instead",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no snapshot: lands with the clip removed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no snapshot: returns to the present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "narrow: page does not scroll sideways",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "narrow: dock fits the viewport",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
