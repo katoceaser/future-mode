@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "page": "Supported-origin Google fixture; live Google capture unverified",
+  "evidence": "Live official source retrieval",
+  "model": "Installed local Ollama model",
+  "checks": [
+    "Generated hypothesis",
+    "Selectable paths",
+    "Captured source retention",
+    "Sources filter",
+    "390px layout",
+    "Return"
+  ],
+  "errors": []
+}

@@ -1,0 +1,1 @@
+{"name":"future-mode-local","version":"0.2.0","private":true,"type":"module","scripts":{"build:extension":"node build-extension.mjs","test:extension":"node tests/extension.mjs","test:browser":"node tests/browser.mjs"},"devDependencies":{"@playwright/test":"1.65.0","esbuild":"0.28.2"},"dependencies":{"@paper-design/shaders":"0.0.82","gsap":"3.15.1"}}

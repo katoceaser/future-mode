@@ -1,0 +1,76 @@
+{
+  "before": 94,
+  "after": 102,
+  "created": 8,
+  "appended_evaluations": 11,
+  "existing_source_fields_preserved": true,
+  "used_existing_service_functions": true,
+  "results": [
+    {
+      "source_id": "48b779bd-ab4b-42e6-922c-c7ed04cad567",
+      "created": true,
+      "evaluation_id": "2777040a-8a1d-486a-aab9-4a599e9698ee",
+      "url": "https://github.com/666ghj/MiroFish"
+    },
+    {
+      "source_id": "9cb0fc8e-fe35-453e-aefc-e633c41b7a19",
+      "created": false,
+      "evaluation_id": "598a8617-5f2b-42a7-ab07-7a9a0c88385f",
+      "url": "https://github.com/browser-use/browser-harness"
+    },
+    {
+      "source_id": "93f40cfc-7d3c-4c8d-947d-45e27e4e1176",
+      "created": true,
+      "evaluation_id": "cc8324e8-efc6-430b-9fbe-3901ed1a054d",
+      "url": "https://github.com/microsoft/playwright"
+    },
+    {
+      "source_id": "12501722-f9cf-4062-80fd-cad3afd383b5",
+      "created": true,
+      "evaluation_id": "b10c12db-e0c5-4d72-8257-52c9733eb31d",
+      "url": "https://github.com/browserbase/stagehand"
+    },
+    {
+      "source_id": "22504e16-3c02-4fd2-8b5f-232843a72297",
+      "created": true,
+      "evaluation_id": "6e601f6e-d97f-4df0-8f5d-8ce6915cf30b",
+      "url": "https://github.com/meta/astryx"
+    },
+    {
+      "source_id": "e6f10663-c748-45d9-8880-d5ea9d84617d",
+      "created": true,
+      "evaluation_id": "b29e643d-3fe1-4bbf-bd6b-1a8a4f3c0f6f",
+      "url": "https://github.com/Nutlope/hallmark"
+    },
+    {
+      "source_id": "1b0beb6a-55ed-4235-b989-24fc39927a78",
+      "created": true,
+      "evaluation_id": "cfc50cdf-57f1-44c5-a3c7-1552aae5cb09",
+      "url": "https://github.com/CopilotKit/OpenBot"
+    },
+    {
+      "source_id": "f8360bfa-1a5f-4a2c-a7dc-b2f28f175b8a",
+      "created": true,
+      "evaluation_id": "40786a0c-0c14-4632-b166-a74059b57f42",
+      "url": "https://github.com/CopilotKit/OpenDuet"
+    },
+    {
+      "source_id": "e46d907b-cd19-4a6e-9b32-f18363cab793",
+      "created": true,
+      "evaluation_id": "601becbc-80a2-4489-8894-377c85224534",
+      "url": "https://github.com/Mesh-LLM/mesh-llm"
+    },
+    {
+      "source_id": "5c8462ed-0123-422d-af17-23c640e71f9b",
+      "created": false,
+      "evaluation_id": "c2bd755b-acce-46ae-9f1d-cbb394f861d1",
+      "url": "https://github.com/NVIDIA/cosmos-framework"
+    },
+    {
+      "source_id": "1a1381ed-8ea1-4334-8456-d5f53ab6d80c",
+      "created": false,
+      "evaluation_id": "c1a0ddd6-2905-4892-9aac-1b983eec045d",
+      "url": "https://github.com/apekshik/anyscene"
+    }
+  ]
+}

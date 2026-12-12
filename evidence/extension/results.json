@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "Paired extension to authenticated local service",
+    "Same-tab overlay; original URL unchanged; private query removed",
+    "Living edge currents animate, leave content clear and respect the motion toggle",
+    "Projected navigation, evidence inspection and persisted discovery",
+    "Bring Back remains inside the layer and saves a plan",
+    "Return restores original form and focus without reload",
+    "Snapshot shader can be cancelled during entrance without modifying the original page",
+    "Motion preference persists; Escape exits",
+    "Reduced-motion mode and repeated toolbar toggle",
+    "Unpaired extensions and website-origin requests rejected",
+    "Offline failure is honest and can be cancelled",
+    "Overlay loads under restrictive website frame policy in test Chromium",
+    "Animated return rewinds the date and reveals the original tab",
+    "Google capture preserves real titles, snippets, theme and query across projected navigation",
+    "GitHub capture preserves files and README with usable tabs, mobile layout and session cleanup"
+  ],
+  "errors": [],
+  "browser": "Playwright bundled Chromium; real unpacked MV3 extension",
+  "activation": "Invoked the toolbar injection/message sequence in extension service worker against local fixture. Personal Chrome profile untouched."
+}

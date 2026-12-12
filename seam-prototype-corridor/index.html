@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-page-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future Mode · Seam prototype</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="A replayable motion prototype for Future Mode: the page opens along a seam of light onto its two-years-later self.">
+<link rel="stylesheet" href="css/harness.css">
+<link rel="stylesheet" href="css/future.css">
+</head>
+<body>
+
+<!-- Prototype harness: stands in for Chrome's toolbar, where the real toggle lives. -->
+<div class="chrome">
+  <div class="chrome-nav" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 16 16"><path d="M9.5 3.5L5 8l4.5 4.5"/></svg>
+    <svg width="16" height="16" viewBox="0 0 16 16" class="off"><path d="M6.5 3.5L11 8l-4.5 4.5"/></svg>
+    <svg width="16" height="16" viewBox="0 0 16 16"><path d="M13 8a5 5 0 11-1.6-3.7M13 2.5v3h-3"/></svg>
+  </div>
+  <div class="chrome-url">
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>
+    <span>github.com/microsoft/playwright</span>
+  </div>
+  <div class="chrome-actions">
+    <button type="button" id="proto-settings" class="chrome-button" aria-expanded="false" aria-controls="proto-panel">Prototype options</button>
+    <button type="button" id="fm-toggle" class="fm-toggle" role="switch" aria-checked="false" aria-describedby="coach">
+      <span class="fm-toggle-name">Future Mode</span>
+      <span class="fm-switch" aria-hidden="true"><span class="fm-knob"></span></span>
+      <span class="fm-badge" aria-hidden="true">+2y</span>
+    </button>
+  </div>
+  <p id="coach" class="coach">Press to see this page two years from now <span class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>F</kbd></span></p>
+  <div id="proto-panel" class="proto-panel" hidden>
+    <div class="proto-row"><span id="proto-theme-label">Page theme</span>
+      <div class="proto-seg" role="group" aria-labelledby="proto-theme-label"><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button></div></div>
+    <div class="proto-row"><span id="proto-speed-label">Projection</span>
+      <div class="proto-seg" role="group" aria-labelledby="proto-speed-label"><button type="button" data-speed="ready">Ready</button><button type="button" data-speed="slow">Slow, 5 s</button></div></div>
+    <div class="proto-row"><span id="proto-motion-label">Motion</span>
+      <div class="proto-seg" role="group" aria-labelledby="proto-motion-label"><button type="button" data-motion="on">On</button><button type="button" data-motion="off">Off</button></div></div>
+    <p>Harness only. “Slow” delays the projection so you can see the waiting state. In the extension the toggle is the toolbar button.</p>
+  </div>
+</div>
+
+<div id="viewport" class="viewport">
+  <div id="present" class="layer"></div>
+  <div id="future" class="layer" hidden></div>
+  <canvas id="seam" class="seam" aria-hidden="true" hidden></canvas>
+  <!-- The year we fly through, halfway down the corridor. -->
+  <div id="yearmark" class="yearmark" aria-hidden="true"></div>
+
+  <!-- The date plate rides on the seam during a crossing, then docks below. -->
+  <div id="plate" class="plate" hidden>
+    <div id="plate-label" class="plate-label">Future Mode</div>
+    <div id="plate-date" class="plate-date" aria-hidden="true"></div>
+    <div class="ruler" aria-hidden="true">
+      <div class="ruler-ticks" id="ruler-ticks"></div>
+      <div class="ruler-fill" id="ruler-fill"></div>
+      <div class="ruler-years" id="ruler-years"></div>
+    </div>
+    <div id="plate-status" class="plate-status" hidden>
+      <span id="plate-status-text"></span>
+      <button type="button" id="plate-cancel">Stay in the present</button>
+    </div>
+  </div>
+
+  <div id="dock" class="dock" role="region" aria-label="Future Mode simulation" hidden>
+    <span class="dock-sim"><i></i>Simulation</span>
+    <time id="dock-date" class="dock-date"></time>
+    <span class="dock-plus">+2 calendar years</span>
+    <span class="dock-rule" aria-hidden="true"></span>
+    <button type="button" id="dock-about" aria-expanded="false" aria-controls="sheet">About this future</button>
+    <button type="button" id="dock-motion" aria-pressed="true">Motion on</button>
+    <button type="button" id="dock-return" class="dock-return">Return to present <kbd>Esc</kbd></button>
+  </div>
+
+  <aside id="sheet" class="sheet" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-head">
+      <h2 id="sheet-title" tabindex="-1">About this future</h2>
+      <button type="button" id="sheet-close" aria-label="Close">Close</button>
+    </div>
+    <p class="sheet-tag">Simulation · projected <time id="sheet-date"></time> · not a forecast</p>
+    <h3>Hypothesis</h3>
+    <p>By late 2028 a repository page is somewhere you run a project before you read it. The README’s first example executes in place, and each step of the run points at the code that performed it. The file list says what each part is for.</p>
+    <h3>Scenario</h3>
+    <label class="sheet-field" for="scenario">Where the example runs
+      <select id="scenario"><option value="hosted">Hosted, disposable sandbox (baseline)</option><option value="local">On your own machine</option></select>
+    </label>
+    <h3>Carried over from today</h3>
+    <p>Repository name, navigation, file names, About, topics, counts and README text, as captured on <time id="sheet-captured"></time>. The simulation does not forecast stars, issues or releases.</p>
+    <h3>Imagined for 2028</h3>
+    <p>“Try it here”, the run trace and its link to source files, the purpose line for each file, and the Run chip on the README example. Run output is scripted.</p>
+    <h3>Assumptions</h3>
+    <ul>
+      <li>Starting an isolated sandbox from a public repository becomes fast and cheap enough to offer to signed-out visitors.</li>
+      <li>Maintainers mark which README snippets are safe to run, or the host infers it.</li>
+      <li>Readers trust a result more when they can trace it to source.</li>
+    </ul>
+    <h3>Countercase</h3>
+    <p>Running arbitrary repository code for anonymous visitors is an abuse and cost problem. Hosts may keep execution behind sign-in, or offer generated walkthroughs instead of real runs.</p>
+    <h3>Present-day signals</h3>
+    <ul class="sheet-links">
+      <li><a href="https://docs.github.com/en/codespaces" target="_blank" rel="noopener">GitHub Codespaces: a development environment hosted from a repository</a></li>
+      <li><a href="https://webcontainers.io/" target="_blank" rel="noopener">WebContainers: Node.js running inside a browser tab</a></li>
+      <li><a href="https://playwright.dev/docs/trace-viewer" target="_blank" rel="noopener">Playwright Trace Viewer: step-by-step traces of a test run</a></li>
+    </ul>
+  </aside>
+
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="js/page-css.js"></script>
+<script src="js/page-data.js"></script>
+<script src="js/future.js"></script>
+<script src="js/page.js"></script>
+<script src="js/seam.js"></script>
+<script src="js/crossing.js"></script>
+</body>
+</html>

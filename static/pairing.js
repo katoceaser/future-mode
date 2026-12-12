@@ -1,0 +1,3 @@
+let token='';
+fetch('/api/extension-pairing').then(r=>r.json()).then(data=>{token=data.token;document.getElementById('pairing-token').value=token;}).catch(()=>{document.getElementById('pairing-status').textContent='Could not load pairing key. Restart the local service.';});
+document.getElementById('copy-token').onclick=async()=>{try{await navigator.clipboard.writeText(token);document.getElementById('pairing-status').textContent='Copied. Paste into the extension settings.';}catch{document.getElementById('pairing-token').select();document.getElementById('pairing-status').textContent='Press Ctrl+C to copy the selected key.';}};

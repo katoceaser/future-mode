@@ -1,0 +1,47 @@
+{
+  "checks": [
+    "Present Mode and two-year date",
+    "Future search and evidence inspector",
+    "Saved discovery survives reload",
+    "Alternative scenario and comparison",
+    "Evidence reconciliation and visible contradiction",
+    "Bring Back generates seven-field persisted plan and download",
+    "Unsupported destination clearly Unknown",
+    "Back navigation",
+    "Cross-site projection consistency",
+    "Narrow viewport and keyboard focus",
+    "Cross-origin writes rejected"
+  ],
+  "errors": [],
+  "cache": {
+    "samples": 60,
+    "p50_ms": 3.2422999999998865,
+    "p95_ms": 5.643799999999828,
+    "max_ms": 13.015800000000127,
+    "scope": "Loopback HTTP JSON cached-page retrieval; excludes browser paint"
+  },
+  "jobs": [
+    {
+      "id": "ff39e773e04943ef99611a5088ca1230",
+      "scenario": "8401e14a3902461f8f93c9fb33a0f8d4",
+      "status": "completed",
+      "body": {
+        "start_revision": 1,
+        "adoption": "fast",
+        "reason": "Evidence added: contradicts",
+        "affected": [
+          "playwright-trajectory",
+          "integration-trajectory"
+        ],
+        "created_at": "2026-11-11T21:45:00.637074+00:00",
+        "engine": "offline illustrative rules",
+        "duration_ms": 24.909,
+        "changed": [
+          "integration-trajectory",
+          "playwright-trajectory"
+        ],
+        "completed_at": "2026-11-11T21:45:00.666438+00:00"
+      }
+    }
+  ]
+}

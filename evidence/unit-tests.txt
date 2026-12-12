@@ -1,0 +1,21 @@
+test_requests_match_inspected_upstream_routes (test_adapter.AdapterContractTests.test_requests_match_inspected_upstream_routes) ... ok
+test_calendar_not_days (test_world.CalendarTests.test_calendar_not_days) ... ok
+test_dst_fold (test_world.CalendarTests.test_dst_fold) ... ok
+test_dst_gap (test_world.CalendarTests.test_dst_gap) ... ok
+test_leap_day (test_world.CalendarTests.test_leap_day) ... ok
+test_other_zone_and_naive (test_world.CalendarTests.test_other_zone_and_naive) ... ok
+test_cache_and_revision_invalidation (test_world.WorldTests.test_cache_and_revision_invalidation) ... ok
+test_evidence_contradiction_and_selective_update (test_world.WorldTests.test_evidence_contradiction_and_selective_update) ... ok
+test_failed_job_preserves_world (test_world.WorldTests.test_failed_job_preserves_world) ... ok
+test_invalid_inputs_and_mirofish_gate (test_world.WorldTests.test_invalid_inputs_and_mirofish_gate) ... ok
+test_restart_and_cross_site_identity (test_world.WorldTests.test_restart_and_cross_site_identity) ... ok
+test_restart_marks_interrupted (test_world.WorldTests.test_restart_marks_interrupted) ... ok
+test_saved_snapshot_and_bring_back (test_world.WorldTests.test_saved_snapshot_and_bring_back) ... ok
+test_scenario_isolation (test_world.WorldTests.test_scenario_isolation) ... ok
+test_stale_job_cannot_overwrite_new_revision (test_world.WorldTests.test_stale_job_cannot_overwrite_new_revision) ... ok
+test_unsupported_and_search (test_world.WorldTests.test_unsupported_and_search) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.025s
+
+OK

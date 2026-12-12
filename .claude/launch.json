@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "seam-prototype",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["seam-prototype/serve.mjs", "4391"],
+      "port": 4391
+    }
+  ]
+}

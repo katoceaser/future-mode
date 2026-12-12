@@ -1,0 +1,547 @@
+{
+  "summary": {
+    "fails": 2,
+    "reflex": 53,
+    "warns": 4,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 0,
+    "dismissed": 0,
+    "notes": 0,
+    "files": 2,
+    "render": "not run: no puppeteer-core found locally, globally or via HALLMARK_PUPPETEER"
+  },
+  "findings": [
+    {
+      "gate": "19",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "outputs\\future-mode\\static\\index.html",
+      "line": 3,
+      "evidence": "dash \"—\" in copy",
+      "fix": "A comma, a colon, a full stop or parentheses; never a dash"
+    },
+    {
+      "gate": "39a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "disabled via opacity alone on button:disabled",
+      "fix": "Three disabled channels: fill, ink and cursor, plus the disabled attribute"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 8px 14px (off the 4px scale) on button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 10px (off the 4px scale) on input,select,textarea",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 23px 30px (off the 4px scale) on header",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin-top: 5px (off the 4px scale) on .wordmark span",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "gap: 18px (off the 4px scale) on .mode-control",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 25px 38px (off the 4px scale) on .tether",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "gap: 30px (off the 4px scale) on .tether",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin-bottom: 7px (off the 4px scale) on .tether>div>span",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 8px 30px (off the 4px scale) on .clock-adjustment",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "gap: 10px (off the 4px scale) on .addressbar",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 14px 24px (off the 4px scale) on .addressbar",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 26px 15px (off the 4px scale) on .rail",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin-bottom: 3px (off the 4px scale) on .rail>button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin: 22px 10px (off the 4px scale) on .rail-separator",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 20px 10px 0 (off the 4px scale) on .scenario-box",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "gap: 10px (off the 4px scale) on .scenario-box",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin: 25px 10px (off the 4px scale) on .rail-note",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 34px (off the 4px scale) on main",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "gap: 10px (off the 4px scale) on .page-top",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin-bottom: 27px (off the 4px scale) on .page-top",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 3px 8px (off the 4px scale) on .badge",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin: 25px 0 (off the 4px scale) on .search",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin-bottom: 10px (off the 4px scale) on .claim h2",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin-bottom: 13px (off the 4px scale) on .claim p",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 5px 10px (off the 4px scale) on .claim-actions button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 13px 0 (off the 4px scale) on .simulation-note",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin-top: 18px (off the 4px scale) on .experiment",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "gap: 10px (off the 4px scale) on .experiment form",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding-left: 19px (off the 4px scale) on aside ul,aside ol",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding-top: 18px (off the 4px scale) on aside section",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin-top: 45px (off the 4px scale) on .inspector-guide",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin-top: 22px (off the 4px scale) on .inspector-actions",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin: 15px 0 (off the 4px scale) on .evidence-item",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin: 6px 0 (off the 4px scale) on .evidence-item p",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin: 30px 0 (off the 4px scale) on .welcome-line",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin-top: 25px (off the 4px scale) on .present-sources",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "margin-bottom: 9px (off the 4px scale) on .present-source h2",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "padding: 12px 25px (off the 4px scale) on footer",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "gap: 15px (off the 4px scale) on .dialog-head",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "gap: 7px (off the 4px scale) on .dialog-form label",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 5,
+      "evidence": "padding: 42px 55px (off the 4px scale) on main",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 6,
+      "evidence": "gap: 15px (off the 4px scale) on .tether",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 6,
+      "evidence": "padding: 22px (off the 4px scale) on .tether",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 7,
+      "evidence": "padding: 18px (off the 4px scale) on header",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 7,
+      "evidence": "padding: 8px 10px (off the 4px scale) on .mode-control button",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 7,
+      "evidence": "gap: 14px (off the 4px scale) on .tether",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 7,
+      "evidence": "padding: 18px (off the 4px scale) on .tether",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 7,
+      "evidence": "gap: 5px (off the 4px scale) on .rail",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 7,
+      "evidence": "padding: 10px (off the 4px scale) on .rail",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 7,
+      "evidence": "margin-left: 5px (off the 4px scale) on #saved-count",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 7,
+      "evidence": "padding: 25px 20px (off the 4px scale) on main",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 7,
+      "evidence": "padding: 10px (off the 4px scale) on .addressbar",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 7,
+      "evidence": "padding: 25px 20px (off the 4px scale) on aside",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "3",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "side stripe border-left: 3px solid var(--accent) on .claim.selected",
+      "fix": "Hairline all round, none, or an accent square"
+    },
+    {
+      "gate": "F3",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "no text-wrap: balance on any display head (10 head rule(s), e.g. h1,h2,h3,p)",
+      "fix": "Add text-wrap: balance to h1/h2-level heads"
+    },
+    {
+      "gate": "F23",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "outputs\\future-mode\\static\\index.html",
+      "line": 1,
+      "evidence": "the document lacks a meta description",
+      "fix": "Name the language, title the page in its own words, and describe it in one sentence for link previews"
+    },
+    {
+      "gate": "F24",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "outputs\\future-mode\\static\\style.css",
+      "line": 4,
+      "evidence": "a hairline border under a wide soft shadow on dialog",
+      "fix": "Commit to one: a defined edge, or elevation by shadow"
+    }
+  ]
+}

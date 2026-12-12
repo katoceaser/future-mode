@@ -1,0 +1,214 @@
+[
+  {
+    "requested_repository": "666ghj/MiroFish",
+    "url": "https://github.com/666ghj/MiroFish",
+    "checked_on": "2026-11-11",
+    "full_name": "666ghj/MiroFish",
+    "default_branch": "main",
+    "pushed_at": "2026-10-16T03:32:19Z",
+    "archived": false,
+    "license": {
+      "key": "agpl-3.0",
+      "name": "GNU Affero General Public License v3.0",
+      "spdx_id": "AGPL-3.0",
+      "url": "https://api.github.com/licenses/agpl-3.0",
+      "node_id": "MDc6TGljZW5zZTE="
+    },
+    "description": "A Simple and Universal Swarm Intelligence Engine, Predicting Anything. \u7b80\u6d01\u901a\u7528\u7684\u7fa4\u4f53\u667a\u80fd\u5f15\u64ce\uff0c\u9884\u6d4b\u4e07\u7269",
+    "size": 16817,
+    "commit": "7657031ac01184afe2cb220f5ee3545573b5e843"
+  },
+  {
+    "requested_repository": "browser-use/browser-harness",
+    "url": "https://github.com/browser-use/browser-harness",
+    "checked_on": "2026-11-11",
+    "full_name": "browser-use/browser-harness",
+    "default_branch": "main",
+    "pushed_at": "2026-11-11T04:09:46Z",
+    "archived": false,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "description": "Let Claude Code, Codex or Cursor use your real Chrome, logged in as you. One prompt to set up. Open source, MIT.",
+    "size": 5567,
+    "commit": "c7bb3da435477494450aeb4b19a501fd04bb897d",
+    "package.json_error": "HTTP Error 404: Not Found"
+  },
+  {
+    "requested_repository": "microsoft/playwright",
+    "url": "https://github.com/microsoft/playwright",
+    "checked_on": "2026-11-11",
+    "full_name": "microsoft/playwright",
+    "default_branch": "main",
+    "pushed_at": "2026-11-11T16:31:39Z",
+    "archived": false,
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
+    "size": 246688,
+    "commit": "d3ca7ab3750151b3a636e878d6e3a7ba4c60db18"
+  },
+  {
+    "requested_repository": "browserbase/stagehand",
+    "url": "https://github.com/browserbase/stagehand",
+    "checked_on": "2026-11-11",
+    "full_name": "browserbase/stagehand",
+    "default_branch": "main",
+    "pushed_at": "2026-11-11T16:55:35Z",
+    "archived": false,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "description": "The SDK to extract data and interact with any site on the web. Get started with Claude Code, Codex, Eve, Mastra, and more.",
+    "size": 206786,
+    "commit": "9bb60e2f126e4c6eff7dc8bb0293785194d15057"
+  },
+  {
+    "requested_repository": "meta/astryx",
+    "url": "https://github.com/meta/astryx",
+    "checked_on": "2026-11-11",
+    "full_name": "meta/astryx",
+    "default_branch": "main",
+    "pushed_at": "2026-11-11T18:21:03Z",
+    "archived": false,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "description": "An open source design system that's fully customizable and agent ready",
+    "size": 1331768,
+    "commit": "804842e605be492c0abe605e4aecc0a0d15ac3d7"
+  },
+  {
+    "requested_repository": "Nutlope/hallmark",
+    "url": "https://github.com/Nutlope/hallmark",
+    "checked_on": "2026-11-11",
+    "full_name": "Nutlope/hallmark",
+    "default_branch": "main",
+    "pushed_at": "2026-11-11T11:56:16Z",
+    "archived": false,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "description": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex.",
+    "size": 233523,
+    "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+  },
+  {
+    "requested_repository": "CopilotKit/OpenBot",
+    "url": "https://github.com/CopilotKit/OpenBot",
+    "checked_on": "2026-11-11",
+    "full_name": "CopilotKit/OpenBot",
+    "default_branch": "main",
+    "pushed_at": "2026-11-11T17:53:41Z",
+    "archived": false,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "description": "Open-source AI coworkers that each get a computer of their own: a browser, files and tools, with every action decided before it happens and recorded after. Bring any AG-UI agent.",
+    "size": 47264,
+    "commit": "31892ef814d6bb42fd85498fbc46b0442371ce0f"
+  },
+  {
+    "requested_repository": "CopilotKit/OpenDuet",
+    "url": "https://github.com/CopilotKit/OpenDuet",
+    "checked_on": "2026-11-11",
+    "full_name": "CopilotKit/OpenDuet",
+    "default_branch": "main",
+    "pushed_at": "2026-11-10T17:02:16Z",
+    "archived": false,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "description": "An Open Source template for a proactive AI agent that gets your work done and keeps you in the loop.",
+    "size": 167492,
+    "commit": "edb912666beb113ebeba65b2884faa4af26da8c6"
+  },
+  {
+    "requested_repository": "Mesh-LLM/mesh-llm",
+    "url": "https://github.com/Mesh-LLM/mesh-llm",
+    "checked_on": "2026-11-11",
+    "full_name": "Mesh-LLM/mesh-llm",
+    "default_branch": "main",
+    "pushed_at": "2026-11-11T16:11:38Z",
+    "archived": false,
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "description": "Distributed AI/LLM for the people. Share compute privately or publicly to power your agents and chat.",
+    "size": 169822,
+    "commit": "c13a72531713df0117f4ebcfeea7a4cb27468fe6",
+    "package.json_error": "HTTP Error 404: Not Found"
+  },
+  {
+    "requested_repository": "NVIDIA/cosmos-framework",
+    "url": "https://github.com/NVIDIA/cosmos-framework",
+    "checked_on": "2026-11-11",
+    "full_name": "NVIDIA/cosmos-framework",
+    "default_branch": "main",
+    "pushed_at": "2026-11-11T05:23:16Z",
+    "archived": false,
+    "license": {
+      "key": "other",
+      "name": "Other",
+      "spdx_id": "NOASSERTION",
+      "url": null,
+      "node_id": "MDc6TGljZW5zZTA="
+    },
+    "description": "Our inference and training framework to run on the Cosmos Models",
+    "size": 64220,
+    "commit": "45fecab622f9962ccf005c993f9b28f6345cbe15",
+    "package.json_error": "HTTP Error 404: Not Found"
+  },
+  {
+    "requested_repository": "apekshik/anyscene",
+    "url": "https://github.com/apekshik/anyscene",
+    "checked_on": "2026-11-11",
+    "full_name": "apekshik/anyscene",
+    "default_branch": "main",
+    "pushed_at": "2026-11-04T06:47:27Z",
+    "archived": false,
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "description": "Photoreal Blender scenes from a one-paragraph brief, built by AI agents: image\u21923D props on fal, scripted layout, lighting, camera and grade.",
+    "size": 39402,
+    "commit": "88c1daf0b47b122359c357eb502cfc1b960609a5"
+  }
+]

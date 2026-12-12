@@ -1,0 +1,2 @@
+# Windows requires the IANA timezone database. No remote model dependencies.
+tzdata==2025.3
