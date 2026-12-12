@@ -31,14 +31,17 @@ async function request(path,data){
   const result=await response.json();if(!response.ok)throw new Error(result.error||'Local service rejected the request.');return result;
 }
 
-// Public monthly forecasts from the Future Predictor (github.com/katoceaser/future-predictor-forecasts).
-const FORECASTS='https://raw.githubusercontent.com/katoceaser/future-predictor-forecasts/main/';
+// Public monthly forecasts from a Future Predictor's public forecasts repo on GitHub, set in the options page.
+const DEFAULT_FORECASTS='katoceaser/future-predictor-forecasts';
+const REPO=/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/;
 let forecastCache=null;
 async function loadForecasts(){
-  if(forecastCache&&Date.now()-forecastCache.at<3600000)return forecastCache;
-  const get=async name=>{const r=await fetch(FORECASTS+name,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('Forecast unavailable.');return r.json();};
+  const {forecastRepo=DEFAULT_FORECASTS}=await chrome.storage.local.get('forecastRepo');
+  if(forecastCache?.repo===forecastRepo&&Date.now()-forecastCache.at<3600000)return forecastCache;
+  const base='https://raw.githubusercontent.com/'+forecastRepo+'/main/';
+  const get=async name=>{const r=await fetch(base+name,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('Forecast unavailable.');return r.json();};
   const [forecast,pages,rates]=await Promise.all([get('forecasts/latest.json'),get('pages.json'),get('forecasts/rates.json')]);
-  forecastCache={at:Date.now(),forecast,pages,rates};return forecastCache;
+  forecastCache={repo:forecastRepo,at:Date.now(),forecast,pages,rates};return forecastCache;
 }
 const bare=address=>address.replace(/^www\./,'').replace(/\/+$/,'');
 // Runs in the page: its original HTML (as the archive stores it) and every stylesheet the browser lets it read.
@@ -112,6 +115,12 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
       if(typeof message.token!=='string'||message.token.length<20||message.token.length>200)throw new Error('Paste the local pairing key.');
       await chrome.storage.local.set({port:message.port,token:message.token,motion:message.motion!==false});
       await request('/api/state');return {connected:true};
+    }
+    if(message.type==='fm:forecast-source' && fromOptions){
+      const repo=String(message.repo||'').trim()||DEFAULT_FORECASTS;
+      if(!REPO.test(repo))throw new Error('Use the form owner/repository, for example '+DEFAULT_FORECASTS+'.');
+      await chrome.storage.local.set({forecastRepo:repo});forecastCache=null;
+      const {forecast}=await loadForecasts();return {repo,made:forecast.made,pages:Object.keys(forecast.pages).length};
     }
     if(message.type==='fm:open-settings' && (fromFrame||fromOptions)){await chrome.runtime.openOptionsPage();return {};}
     if(message.type==='fm:enter' && tabId && sender.frameId===0 && /^https?:\/\//.test(sender.url||'')){

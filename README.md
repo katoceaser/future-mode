@@ -75,4 +75,4 @@ Browser tests use a separate database under the workspace's `work/` directory an
 - [Primitive research payload](docs/primitive-research-updates.json)
 - [Browser screenshots and machine-readable results](evidence/)
 
-No MiroFish (AGPL) source is included; the evidence parser it once supplied was replaced with original code. The project still has no release licence, and connecting a MiroFish service would need review. See the licensing assessment before adopting a release model.
+MIT License (`LICENSE`). Bundled GSAP and Paper Shaders keep their own licences, and connecting a MiroFish service would need review; see the [licensing notes](docs/LICENSING.md). To run your own copy, see [Adopt Future Mode](ADOPT.md).

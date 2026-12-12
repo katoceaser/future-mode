@@ -4,7 +4,7 @@
   "version": "0.10.0",
   "description": "Explore evidence-backed, two-year page hypotheses with your local model. Interactive simulations over Google and GitHub.",
   "permissions": ["activeTab", "scripting", "storage"],
-  "host_permissions": ["http://127.0.0.1/*", "https://raw.githubusercontent.com/katoceaser/future-predictor-forecasts/*"],
+  "host_permissions": ["http://127.0.0.1/*", "https://raw.githubusercontent.com/*"],
   "action": {"default_title": "Toggle Future Mode"},
   "background": {"service_worker": "background.js", "type": "module"},
   "options_page": "options.html",

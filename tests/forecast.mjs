@@ -24,6 +24,14 @@ try{
   await options.getByLabel('Local service port').fill('4393');await options.getByLabel('Pairing key').fill(token);
   await options.getByRole('button',{name:'Save and test connection'}).click();
   await options.getByText('Connected.').waitFor();
+  // Forecast source setting: rejects anything but owner/name, and confirms a real forecast repo.
+  await options.getByLabel('Forecast repository').fill('https://evil.example/x');
+  await options.getByRole('button',{name:'Save and test forecast'}).click();
+  await options.getByText('Use the form owner/repository').waitFor();
+  await options.getByLabel('Forecast repository').fill('katoceaser/future-predictor-forecasts');
+  await options.getByRole('button',{name:'Save and test forecast'}).click();
+  await options.getByText(/Forecast found: \d+ sites/).waitFor({timeout:15000});
+  console.log('settings: '+await options.locator('#forecast-result').innerText());
   for(const [url,expect] of [['https://github.com/microsoft/playwright','list'],['https://en.wikipedia.org/wiki/Web_design','live'],['https://www.example.com/','live']]){
     const page=await context.newPage();await page.goto(url,{waitUntil:'domcontentloaded'});
     await worker.evaluate(async url=>{const tab=(await chrome.tabs.query({})).find(t=>t.url?.startsWith(url));await chrome.scripting.executeScript({target:{tabId:tab.id},files:['content.js']});await chrome.tabs.sendMessage(tab.id,{type:'fm:toggle'});},page.url());
