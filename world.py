@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from temporal import tether
-from vendor.mirofish.file_parser import split_text_into_chunks
+from chunking import split_text
 
 ROOT = Path(__file__).parent
 
@@ -85,7 +85,7 @@ class World:
             content = f"Public repository {repo['full_name']} was retrieved at commit {repo['commit']}. Root license: {repo['license']['spdx_id']}. This observation does not establish future adoption or commercial success."
             ev = dict(id=entity[0],title=entity[1]+' upstream snapshot',url=repo['url']+'/tree/'+repo['commit'],
                       content=content,classification='Observed',retrieved_at=stamp(),
-                      sha256=hashlib.sha256(content.encode()).hexdigest(),chunks=split_text_into_chunks(content))
+                      sha256=hashlib.sha256(content.encode()).hexdigest(),chunks=split_text(content))
             c.execute('INSERT INTO evidence VALUES (?,?)', (ev['id'],encode(ev)))
         for claim in self.calculate(c,'baseline','steady',1):
             self.write_claim(c,claim,'Initial illustrative scenario')
@@ -132,7 +132,7 @@ class World:
                 discoveries=[json.loads(r[0]) for r in c.execute('SELECT body FROM discoveries ORDER BY rowid DESC')],
                 plans=[json.loads(r[0]) for r in c.execute('SELECT body FROM plans ORDER BY rowid DESC')],
                 jobs=[dict(r) | {'body':json.loads(r['body'])} for r in c.execute('SELECT * FROM jobs ORDER BY rowid DESC LIMIT 10')],
-                engine={'mode':'offline','mirofish':'Not connected','reused':'MiroFish evidence parser',
+                engine={'mode':'offline','mirofish':'Not connected',
                         'reason':'Agent simulation requires approved model and Zep configuration.'})
 
     def page(self,address,scenario='baseline',query='',zone='America/New_York'):
@@ -202,7 +202,7 @@ class World:
         eid=uid()
         ev=dict(id=eid,title='User research note',url=url,content=content,classification='Unknown',
                 retrieved_at=None,submitted_at=stamp(),sha256=hashlib.sha256(content.encode()).hexdigest(),
-                chunks=split_text_into_chunks(content,500,50),verification='User supplied; source content not independently retrieved or verified')
+                chunks=split_text(content,500,50),verification='User supplied; source content not independently retrieved or verified')
         with self.db() as c:
             if not c.execute('SELECT 1 FROM entities WHERE id=?',(entity,)).fetchone(): raise ValueError('Unknown entity')
             if not c.execute('SELECT 1 FROM scenarios WHERE id=?',(scenario,)).fetchone(): raise ValueError('Unknown scenario')

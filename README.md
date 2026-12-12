@@ -47,7 +47,7 @@ Unsupported destinations such as amazon.com receive an Unknown fallback. Future 
 | Instant Future | Revision/date-keyed persistent page cache |
 | Asynchronous updates | Background local rule calculation with atomic publication, stale-input conflict and restart recovery |
 | Bring Back | Persisted seven-part draft research plan and JSON download |
-| MiroFish integration | Actual unmodified evidence parser reused; simulation HTTP adapter contract-tested against a fake server |
+| MiroFish integration | Simulation HTTP adapter contract-tested against a fake server; no MiroFish source included (evidence chunking is our own `chunking.py`) |
 | MiroFish agent proof | **Not run**: requires approved model endpoint and Zep project; fake-server tests are not live integration evidence |
 | Generated experience | Live public evidence retrieval, local Ollama draft/review, citation validation, selectable paths in three supported compositions |
 | Forecast quality | **Not validated**: model hypotheses and illustrative rules are conditional scenarios, not calibrated forecasts |
@@ -75,4 +75,4 @@ Browser tests use a separate database under the workspace's `work/` directory an
 - [Primitive research payload](docs/primitive-research-updates.json)
 - [Browser screenshots and machine-readable results](evidence/)
 
-MiroFish parser source remains AGPL-covered. This local prototype is not cleared for proprietary distribution or public hosting. See the licensing assessment before adopting a release model.
+No MiroFish (AGPL) source is included; the evidence parser it once supplied was replaced with original code. The project still has no release licence, and connecting a MiroFish service would need review. See the licensing assessment before adopting a release model.

@@ -13,7 +13,7 @@ Options:
 3. Obtain a separate commercial license from the relevant rightsholders if offered; no such license has been verified.
 4. Keep truly independent components or replace the engine after legal review. Do not assume separation alone resolves the question.
 
-The prototype's unmodified MiroFish parser is covered source; do not represent the combined prototype as cleared for proprietary distribution. No public release license is assigned to original application code in this local evaluation.
+No MiroFish source is included. The MiroFish file parser that earlier versions reused was replaced on 12 December 2026 by original code (`chunking.py`), written without reference to the MiroFish source. `mirofish_adapter.py` only calls a separately run MiroFish service over HTTP and is not used unless one is approved; connecting one would bring the questions above back. No public release license is assigned to original application code in this local evaluation.
 
 Playwright: Apache-2.0. Browser Harness, Stagehand, Astryx, Hallmark, OpenBot, OpenDuet and AnyScene: MIT in the retrieved root licenses. Mesh LLM: Apache-2.0. Cosmos: root LICENSE is OpenMDW-1.1; GitHub's NOASSERTION is not a license grant. Review model weights, assets, submodules and transitives independently before adoption. These are root-license checks, not a transitive legal/security audit.
 

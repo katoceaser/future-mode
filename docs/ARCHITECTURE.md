@@ -19,7 +19,7 @@ Workstation -> local JSON API -> persistent entity/claim registry (SQLite)
 
 MiroFish at `7657031ac01184afe2cb220f5ee3545573b5e843` already implements document parsing, Zep graph construction, OASIS social simulation, agent profiles, run state and reports. It does not implement this workstation, a permanent two-year horizon, cross-site canonical claims, or the Bring Back workflow. Its simulation is social-agent interaction, not a validated model of economic causation.
 
-Reuse its unmodified file parser for evidence chunking, with its license and provenance retained. An HTTP adapter will use verified graph/simulation routes. Do not describe the deterministic local scenario calculator as MiroFish simulation. Full upstream runs require a configured model and Zep account and remain unavailable until those services are approved/configured. No silent synthetic substitute for that engine.
+Evidence chunking is our own code (`chunking.py`); no MiroFish source is included. An HTTP adapter will use verified graph/simulation routes. Do not describe the deterministic local scenario calculator as MiroFish simulation. Full upstream runs require a configured model and Zep account and remain unavailable until those services are approved/configured. No silent synthetic substitute for that engine.
 
 ## Data and continuity
 
