@@ -1,0 +1,41 @@
+// Checks the "This site in 2028" panel against the live public forecast, in isolated Chromium.
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdir,readFile,writeFile,cp} from 'node:fs/promises';
+import {resolve} from 'node:path';
+const work=resolve('../../work/forecast-'+Date.now());
+const root=resolve(work,'extension');
+await mkdir(work,{recursive:true});await mkdir('evidence/extension',{recursive:true});
+await cp(resolve('extension'),root,{recursive:true});
+const testManifest=JSON.parse(await readFile(resolve(root,'manifest.json'),'utf8'));
+testManifest.host_permissions.push('<all_urls>'); // Emulate activeTab in this isolated test copy, as tests/extension.mjs does.
+await writeFile(resolve(root,'manifest.json'),JSON.stringify(testManifest));
+const service=spawn('python',['server.py','--port','4393','--db',resolve(work,'world.db')],{windowsHide:true,stdio:'pipe',env:{...process.env,FUTURE_MODE_GENERATION:'disabled'}});
+let context;
+try{
+  let token;
+  for(let i=0;i<80;i++){try{token=(await (await fetch('http://127.0.0.1:4393/api/extension-pairing')).json()).token;if(token)break;}catch{}await new Promise(r=>setTimeout(r,100));}
+  assert.ok(token,'Local test server started');
+  context=await chromium.launchPersistentContext(resolve(work,'profile'),{channel:'chromium',headless:true,viewport:{width:1440,height:960},args:[`--disable-extensions-except=${root}`,`--load-extension=${root}`]});
+  const worker=context.serviceWorkers()[0]||await context.waitForEvent('serviceworker');
+  const id=worker.url().split('/')[2];
+  const options=await context.newPage();await options.goto(`chrome-extension://${id}/options.html`);
+  await options.getByLabel('Local service port').fill('4393');await options.getByLabel('Pairing key').fill(token);
+  await options.getByRole('button',{name:'Save and test connection'}).click();
+  await options.getByText('Connected.').waitFor();
+  for(const [url,expect] of [['https://github.com/microsoft/playwright','list'],['https://www.example.com/','none']]){
+    const page=await context.newPage();await page.goto(url,{waitUntil:'domcontentloaded'});
+    await worker.evaluate(async url=>{const tab=(await chrome.tabs.query({})).find(t=>t.url?.startsWith(url));await chrome.scripting.executeScript({target:{tabId:tab.id},files:['content.js']});await chrome.tabs.sendMessage(tab.id,{type:'fm:toggle'});},page.url());
+    let frame;for(let i=0;i<100&&!frame;i++){frame=page.frames().find(f=>f.url().includes('/app.html'));if(!frame)await page.waitForTimeout(50);}
+    assert.ok(frame,'Overlay opened on '+url);
+    const panel=frame.locator('section.forecast');
+    await panel.locator('h2, .forecast-note:not(:has-text("Loading"))').first().waitFor({timeout:15000});
+    await frame.locator('#portal').waitFor({state:'hidden',timeout:15000});
+    if(expect==='list')await panel.locator('.forecast-list li').first().waitFor();
+    else await panel.getByText('No forecast for this site yet').waitFor();
+    console.log(url+':\n  '+(await panel.innerText()).replace(/\n+/g,'\n  '));
+    await page.screenshot({path:`evidence/extension/forecast-${expect}.png`});
+  }
+  console.log('PASS forecast panel');
+}finally{await context?.close();service.kill();}

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Future Mode — Temporal Browser",
+  "version": "0.10.0",
+  "description": "Explore evidence-backed, two-year page hypotheses with your local model. Interactive simulations over Google and GitHub.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1/*", "https://raw.githubusercontent.com/katoceaser/future-predictor-forecasts/*"],
+  "action": {"default_title": "Toggle Future Mode"},
+  "background": {"service_worker": "background.js", "type": "module"},
+  "options_page": "options.html",
+  "commands": {"_execute_action": {"suggested_key": {"default": "Alt+Shift+F"}, "description": "Toggle Future Mode"}},
+  "web_accessible_resources": [{"resources": ["app.html"], "matches": ["https://*/*", "http://*/*"]}],
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; connect-src http://127.0.0.1:* https://raw.githubusercontent.com"}
+}
