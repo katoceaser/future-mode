@@ -1,10 +1,16 @@
 # Future Mode
 
-Local temporal-workstation prototype for 88BUTTERFLY / System Foundry.
+A Chrome extension that shows how the website you are on is likely to look and read in two years. By 88BUTTERFLY. MIT licence.
 
-**Status: Chrome extension with evidence-backed local-model hypotheses. The full MiroFish-backed MVP is not complete.**
+![The 2028 forecast panel on a GitHub page](docs/forecast-panel.png)
 
-The Chrome extension opens a same-tab future layer with captured site content, projected navigation and a return control. It retrieves public evidence and uses an installed Ollama model to generate a page-specific hypothesis, proposed choices and preview steps. The model selects one of three supported compositions; the renderer retains Google/GitHub styling. Start with [Install the Chrome extension](INSTALL-EXTENSION.md). Verification runs in isolated Chromium. This is not published to the Web Store.
+Open it on any public page to see which design and content features are likely to start or stop by November 2028, each with a probability. Tracked sites get a monthly forecast from [Future Predictor](https://github.com/katoceaser/future-predictor), which removed 27% of the error of assuming nothing changes when tested on 2024 → 2026. Any other public page is read live and forecast from the trend (20%). The forecast needs no server and no model on your machine.
+
+**To run your own copy, see [ADOPT.md](ADOPT.md).**
+
+## Research workstation
+
+Beyond the forecast, the extension includes a research workstation, a local prototype that needs `python server.py`. The extension opens a same-tab future layer with captured site content, projected navigation and a return control. It retrieves public evidence and uses an installed Ollama model to generate a page-specific hypothesis, proposed choices and preview steps. The model selects one of three supported compositions; the renderer retains Google/GitHub styling. Start with [Install the Chrome extension](INSTALL-EXTENSION.md). Verification runs in isolated Chromium. This is not published to the Web Store.
 
 ## Open or run
 
@@ -17,8 +23,7 @@ python -m pip install -r requirements.txt
 python server.py
 ```
 
-Python 3.11+ is required. `tzdata` supplies IANA timezone rules on Windows. Existing illustrative views work offline; generated hypotheses require public evidence retrieval and a running Ollama service with an installed model. This machine was verified with qwen3.5:4b, without cloud model calls. The app is bound to loopback only. Stop the foreground server with Ctrl+C. State lives in `data/world.sqlite3`; preserve that file for continuity. This directory is an isolated Git repository; it has no remote and is not published.
-
+Python 3.11+ is required. `tzdata` supplies IANA timezone rules on Windows. Existing illustrative views work offline; generated hypotheses require public evidence retrieval and a running Ollama service with an installed model. This machine was verified with qwen3.5:4b, without cloud model calls. The app is bound to loopback only. Stop the foreground server with Ctrl+C. State lives in `data/world.sqlite3`; preserve that file for continuity.
 ## Try generated page experiences
 
 Reload the unpacked extension in Chrome, refresh the original page, then toggle Future Mode on a public GitHub repository or a Google search for Playwright. The captured page appears immediately; local generation continues in the background. Choose a proposed path, inspect its source excerpts and assumptions, or bring the hypothesis back as a research plan. Results are reused per page, query, scenario revision and day. Other Google topics currently need more evidence coverage and display an unavailable state. Model-selected compositions are bounded previews, not arbitrary generated website code.
