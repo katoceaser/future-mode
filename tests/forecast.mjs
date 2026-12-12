@@ -24,7 +24,7 @@ try{
   await options.getByLabel('Local service port').fill('4393');await options.getByLabel('Pairing key').fill(token);
   await options.getByRole('button',{name:'Save and test connection'}).click();
   await options.getByText('Connected.').waitFor();
-  for(const [url,expect] of [['https://github.com/microsoft/playwright','list'],['https://www.example.com/','none']]){
+  for(const [url,expect] of [['https://github.com/microsoft/playwright','list'],['https://en.wikipedia.org/wiki/Web_design','live'],['https://www.example.com/','live']]){
     const page=await context.newPage();await page.goto(url,{waitUntil:'domcontentloaded'});
     await worker.evaluate(async url=>{const tab=(await chrome.tabs.query({})).find(t=>t.url?.startsWith(url));await chrome.scripting.executeScript({target:{tabId:tab.id},files:['content.js']});await chrome.tabs.sendMessage(tab.id,{type:'fm:toggle'});},page.url());
     let frame;for(let i=0;i<100&&!frame;i++){frame=page.frames().find(f=>f.url().includes('/app.html'));if(!frame)await page.waitForTimeout(50);}
@@ -33,9 +33,9 @@ try{
     await panel.locator('h2, .forecast-note:not(:has-text("Loading"))').first().waitFor({timeout:15000});
     await frame.locator('#portal').waitFor({state:'hidden',timeout:15000});
     if(expect==='list')await panel.locator('.forecast-list li').first().waitFor();
-    else await panel.getByText('No forecast for this site yet').waitFor();
+    else await panel.getByText('Read live from this page today').waitFor();
     console.log(url+':\n  '+(await panel.innerText()).replace(/\n+/g,'\n  '));
-    await page.screenshot({path:`evidence/extension/forecast-${expect}.png`});
+    await page.screenshot({path:`evidence/extension/forecast-${expect}-${new URL(url).hostname}.png`});
   }
   // Local service offline: a covered site still opens, with the forecast alone and an honest notice.
   service.kill();await new Promise(r=>setTimeout(r,500));

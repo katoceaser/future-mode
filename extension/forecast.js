@@ -18,15 +18,23 @@ function render(section, data) {
   section.append(head);
 
   if (!data.page) {
-    section.append(el('p', 'forecast-note', `No forecast for this site yet. The predictor covers ${data.covered} sites so far.`));
+    section.append(el('p', 'forecast-note', 'No forecast for this page. Forecasts cover public websites; this page is local or could not be read.'));
     return;
   }
+  const live = data.page.live;
   const changes = data.page.facts
+    .filter(f => !f.uncertain)
     .map(f => ({...f, chance: f.true_in_2026 ? 1 - f.blend : f.blend}))
     .filter(f => f.chance >= THRESHOLD)
     .sort((a, b) => b.chance - a.chance)
     .slice(0, SHOW);
-  if (!data.page.exact) section.append(el('p', 'forecast-note', 'Based on ' + data.page.url.replace(/^https?:\/\//, '')));
+  if (live) {
+    const {linked, read} = data.page.sheets;
+    const notes = ['Read live from this page today.'];
+    if (read < linked) notes.push(`${read} of ${linked} stylesheets could be read, so design features they might hold are left out.`);
+    if (!data.page.english) notes.push('Content facts need an English page, so only design is forecast.');
+    section.append(el('p', 'forecast-note', notes.join(' ')));
+  } else if (!data.page.exact) section.append(el('p', 'forecast-note', 'Based on ' + data.page.url.replace(/^https?:\/\//, '')));
   if (!changes.length) {
     section.append(el('p', 'forecast-note', 'Little change expected: every tracked fact about this page is likely to stay as it is today.'));
   } else {
@@ -40,9 +48,11 @@ function render(section, data) {
     }
     section.append(list);
   }
-  section.append(el('p', 'forecast-source',
-    `Forecast made ${data.made}${data.model ? ' with trend + ' + data.model : ' from the trend'}. ` +
-    'Tested on 2024 → 2026: this method removed 27% of the error of assuming nothing changes.'));
+  section.append(el('p', 'forecast-source', live
+    ? `Trend rates from ${data.covered} tracked sites, updated ${data.page.made}. Tested on 2024 → 2026: the trend alone ` +
+      `removed ${Math.round(data.page.skill * 100)}% of the error of assuming nothing changes.`
+    : `Forecast made ${data.made}${data.model ? ' with trend + ' + data.model : ' from the trend'}. ` +
+      'Tested on 2024 → 2026: this method removed 27% of the error of assuming nothing changes.'));
 }
 
 // Tells frame.js whether this site has a forecast, so Future Mode can still open with it
