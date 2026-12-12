@@ -118,7 +118,9 @@ function skipMotion() {
   reveal();
 }
 
+let contextSeen = false;
 async function start(context) {
+  contextSeen = true;
   ambient = context.motion !== false;
   applyMotion();
   document.getElementById('source-context').textContent = 'From ' + (context.title || context.address) + ' / ' + context.address + (context.query ? ' / Search: ' + context.query : '');
@@ -205,9 +207,30 @@ window.addEventListener('message', event => {
   if (event.source === parent && event.data === 'fm:request-exit') returnToPresent();
 });
 window.addEventListener('fm:ready', () => {ready = true; reveal();});
-window.addEventListener('fm:failed', event => {
+const forecastResult = new Promise(resolve =>
+  window.addEventListener('fm:forecast-result', event => resolve(event.detail.hasPage), {once:true}));
+// Without the local research service, a site with a published forecast still opens, showing that forecast alone.
+function openForecastOnly(reason) {
+  workstation.classList.add('forecast-only');
+  const notice = document.createElement('p');
+  notice.className = 'forecast-offline';
+  notice.textContent = reason + ' Showing the 2028 forecast only; the research tools need the local Future Mode service. ';
+  const setup = document.createElement('button');
+  setup.textContent = 'Open setup';
+  setup.onclick = () => message('fm:open-settings');
+  notice.append(setup);
+  document.querySelector('section.forecast')?.before(notice);
+  completed = true;
+  ready = true;
+  timeline?.kill();
+  reveal();
+}
+window.addEventListener('fm:failed', async event => {
   failed = true;
   timeline?.kill(); releaseSurface();
+  // The forecast is only requested once the page context arrives; its own fetch gives up after 12 seconds.
+  const hasForecast = contextSeen && await Promise.race([forecastResult, new Promise(r => setTimeout(r, 15000, false))]);
+  if (hasForecast && !disposed && !exiting) { failed = false; openForecastOnly(event.detail); return; }
   portal.classList.add('failed');
   gsap.set(content, {opacity:1, y:0, filter:'none'});
   status.textContent = event.detail;

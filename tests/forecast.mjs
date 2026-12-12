@@ -37,5 +37,20 @@ try{
     console.log(url+':\n  '+(await panel.innerText()).replace(/\n+/g,'\n  '));
     await page.screenshot({path:`evidence/extension/forecast-${expect}.png`});
   }
+  // Local service offline: a covered site still opens, with the forecast alone and an honest notice.
+  service.kill();await new Promise(r=>setTimeout(r,500));
+  {
+    const page=await context.newPage();await page.goto('https://github.com/microsoft/playwright',{waitUntil:'domcontentloaded'});
+    await worker.evaluate(async url=>{const tab=(await chrome.tabs.query({})).find(t=>t.url?.startsWith(url)&&t.active);await chrome.scripting.executeScript({target:{tabId:tab.id},files:['content.js']});await chrome.tabs.sendMessage(tab.id,{type:'fm:toggle'});},page.url());
+    let frame;for(let i=0;i<100&&!frame;i++){frame=page.frames().find(f=>f.url().includes('/app.html'));if(!frame)await page.waitForTimeout(50);}
+    await frame.locator('.forecast-offline').waitFor({timeout:30000});
+    await frame.locator('#portal').waitFor({state:'hidden',timeout:15000});
+    assert.ok(await frame.locator('.forecast-list li').count()>0,'Forecast shown while offline');
+    assert.ok(!(await frame.locator('.workspace').isVisible()),'Research tools hidden while offline');
+    console.log('offline:\n  '+(await frame.locator('.forecast-offline').innerText()));
+    await page.screenshot({path:'evidence/extension/forecast-offline.png'});
+    await frame.getByRole('button',{name:'Return to present',exact:true}).first().click();
+    await page.locator('#future-mode-host').waitFor({state:'detached'});
+  }
   console.log('PASS forecast panel');
 }finally{await context?.close();service.kill();}

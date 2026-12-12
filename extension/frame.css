@@ -279,3 +279,8 @@ html.returning,body.returning{background:transparent!important}
 .forecast-note,.forecast-source{margin:4px 0 0;color:var(--muted);font-size:14px}
 .forecast-source{margin-top:12px;font-size:12px}
 .forecast .badge.forecast{min-height:0;height:auto;padding:2px 8px;font-size:12px;line-height:1.4}
+/* Local service offline: the published forecast is all there is to show. */
+.workstation.forecast-only .workspace,.workstation.forecast-only #navigation,.workstation.forecast-only .tether,.workstation.forecast-only #clock-adjustment{display:none}
+.forecast-offline{margin:0 0 12px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--warning-wash);color:var(--warning);font-size:14px}
+.forecast-offline button{margin-left:8px;min-height:32px;padding:4px 12px}
+.workstation.forecast-only #tools{display:none}

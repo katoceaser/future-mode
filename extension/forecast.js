@@ -45,6 +45,10 @@ function render(section, data) {
     'Tested on 2024 → 2026: this method removed 27% of the error of assuming nothing changes.'));
 }
 
+// Tells frame.js whether this site has a forecast, so Future Mode can still open with it
+// when the local research service is offline.
+const result = hasPage => window.dispatchEvent(new CustomEvent('fm:forecast-result', {detail: {hasPage}}));
+
 window.addEventListener('fm:context-ready', async () => {
   const section = el('section', 'forecast');
   section.setAttribute('aria-label', 'Forecast for this site');
@@ -54,7 +58,9 @@ window.addEventListener('fm:context-ready', async () => {
     const reply = await chrome.runtime.sendMessage({type: 'fm:forecast'});
     if (!reply.ok) throw new Error(reply.error);
     render(section, reply.result);
+    result(Boolean(reply.result.page));
   } catch {
     section.replaceChildren(el('p', 'forecast-note', 'The 2028 forecast could not be loaded. Check your connection and reopen Future Mode.'));
+    result(false);
   }
 });
